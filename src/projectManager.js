@@ -16,6 +16,11 @@ class ProjectManager {
     this.#projects.splice(index, 1);
   }
 
+  deleteToDoFromProject(projectId, todoId) {
+    const project = this.findProject(projectId);
+    return project.deleteTodo(todoId);
+  }
+
   activeProject(id) {
     const index = this.#projects.findIndex((p) => p.id === id);
     this.#activeProjectId = id;

@@ -22,6 +22,7 @@
 
 body {
   font-family:
+    "Inter",
     system-ui,
     -apple-system,
     sans-serif;
@@ -99,27 +100,46 @@ h1 {
   margin-bottom: 1rem;
 }
 
+.projects-container {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 1rem;
+  gap: 0.2rem;
+}
+
 .project-list {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 8px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: transparent;
+  border: none;
   color: var(--color-text-primary);
+  font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.2s ease;
+  position: relative;
 }
 
 .project-list:hover {
-  border-color: var(--color-accent);
+  background-color: var(--color-surface);
 }
 
 .project-list.active {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: white;
+    background: rgba(42, 157, 143, 0.12);
+
+    color: var(--color-text-primary);
+
+    font-weight: 600;
+
+    border-left: 5px solid var(--color-accent);
+
+    padding-left: calc(1rem - 5px);
+
+    border-radius: 10px;
 }
 
 .project-delete-btn {
@@ -130,7 +150,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem;
+  padding: 0.2rem;
   border-radius: 4px;
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -179,6 +199,133 @@ h1 {
 .tasks-body {
   background-color: var(--color-bg);
   padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-content: flex-start;
+  padding: 1.5rem;
+}
+
+.task-card {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  width: 340px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--color-border);
+}
+
+.task-card[data-priority="low"]::before {
+  background-color: var(--color-priority-low);
+}
+.task-card[data-priority="medium"]::before {
+  background-color: var(--color-priority-medium);
+}
+.task-card[data-priority="high"]::before {
+  background-color: var(--color-priority-high);
+}
+
+.task-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.todo-tittle {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.todo-description {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.task-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.todo-due-date {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.todo-priority-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.todo-priority-badge[data-priority="low"] {
+  background-color: color-mix(in srgb, var(--color-priority-low) 20%, white);
+  color: var(--color-priority-low);
+}
+
+.todo-priority-badge[data-priority="medium"] {
+  background-color: color-mix(in srgb, var(--color-priority-medium) 20%, white);
+  color: #a37b1f;
+}
+
+.todo-priority-badge[data-priority="high"] {
+  background-color: color-mix(in srgb, var(--color-priority-high) 20%, white);
+  color: var(--color-priority-high);
+}
+
+.todo-delete-btn {
+  background: none;
+  border: none;
+  color: var(--color-priority-high);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.task-card:hover .todo-delete-btn {
+  opacity: 1;
+}
+
+.todo-delete-btn:hover {
+  background-color: var(--color-bg-sidebar);
 }
 
 .task-btn {

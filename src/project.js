@@ -12,6 +12,8 @@ export default class Project {
   deleteTodo(id) {
     const index = this.todos.findIndex((p) => p.id === id);
     this.todos.splice(index, 1);
+
+    return [...this.todos];
   }
 
   getToDo(id) {
