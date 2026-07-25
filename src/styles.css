@@ -1,0 +1,314 @@
+:root {
+  --color-bg: #fafaf9;
+  --color-bg-sidebar: #f1f0ee;
+  --color-surface: #ffffff;
+  --color-border: #e5e3e0;
+  --color-text-primary: #1f1e1d;
+  --color-text-secondary: #6b6864;
+  --color-text-placeholder: #a8a5a0;
+  --color-accent: #2a9d8f;
+  --color-accent-hover: #21807a;
+  --color-priority-low: #8ab17d;
+  --color-priority-medium: #e9c46a;
+  --color-priority-high: #e76f51;
+  --shadow-surface: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+header {
+  grid-column: 1 / -1;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.5rem;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-buttons-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sidebar-btn,
+.home-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 6px;
+}
+
+.sidebar-btn:hover,
+.home-btn:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-sidebar);
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.sidebar {
+  background-color: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border);
+  padding: 1.5rem 1rem;
+}
+
+.todo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.projects-container {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.project-list:hover {
+  border-color: var(--color-accent);
+}
+
+.project-list.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.project-delete-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.project-list:hover .project-delete-btn {
+  opacity: 1;
+}
+
+.project-delete-btn:hover {
+  color: var(--color-priority-high);
+  background-color: var(--color-bg-sidebar);
+}
+
+.project-btn {
+  width: 100%;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.project-btn:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.project-dialog,
+.form-container {
+  margin: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-surface);
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 320px;
+}
+
+.project-dialog::backdrop,
+.form-container::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.tasks-body {
+  background-color: var(--color-bg);
+  padding: 1.5rem;
+}
+
+.task-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.task-btn:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.task-btn:active {
+  transform: translateY(0);
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.form-header p {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.input-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  font-family: inherit;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.task-submit,
+.project-submit {
+  width: 100%;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.task-submit:hover,
+.project-submit:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Priority indicators — apply data-priority to your rendered todo items */
+.todo-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.todo-item[data-priority="low"] {
+  border-left-color: var(--color-priority-low);
+}
+
+.todo-item[data-priority="medium"] {
+  border-left-color: var(--color-priority-medium);
+}
+
+.todo-item[data-priority="high"] {
+  border-left-color: var(--color-priority-high);
+}

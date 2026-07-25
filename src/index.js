@@ -1,3 +1,5 @@
-import './styles.css';
+import "./styles.css";
 
-console.log('Todo app booting...');
+import { initIcons, initApp } from './dom/domController.js';
+initIcons();
+initApp();
