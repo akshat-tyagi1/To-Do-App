@@ -1,4 +1,4 @@
-import { createElement, Trash2 } from "lucide";
+import { createElement, Trash2, Pencil } from "lucide";
 
 export default function renderTasks(Tasks) {
   const taskBody = document.querySelector(".tasks-body");
@@ -13,6 +13,7 @@ export default function renderTasks(Tasks) {
     const footer = document.createElement("div");
     const dueDate = document.createElement("p");
     const priorityBadge = document.createElement("span");
+    const editBtn = document.createElement("button")
     const deleteBtn = document.createElement("button");
 
     card.classList.add("task-card");
@@ -42,10 +43,14 @@ export default function renderTasks(Tasks) {
     priorityBadge.dataset.priority = task.priority;
     priorityBadge.textContent = task.priority;
 
+    editBtn.classList.add("task-edit-btn");
+    editBtn.appendChild(createElement(Pencil, { size: 16 }));
+
+
     deleteBtn.classList.add("todo-delete-btn");
     deleteBtn.appendChild(createElement(Trash2, { size: 16 }));
 
-    footer.append(dueDate, priorityBadge, deleteBtn);
+    footer.append(dueDate, priorityBadge, editBtn, deleteBtn);
 
     card.append(header, description, footer);
 

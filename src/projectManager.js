@@ -11,6 +11,21 @@ class ProjectManager {
     return project;
   }
 
+  initializeDefaults() {
+    if (this.#projects.length > 0) return;
+
+    const project = this.createProject("Inbox");
+    this.activeProject(project.id);
+
+    this.addToDoToProject(
+      project.id,
+      "Welcome!",
+      "This is your first task. You can edit or delete it.",
+      "2026-07-25",
+      "medium",
+    );
+  }
+
   deleteProject(id) {
     const index = this.#projects.findIndex((p) => p.id === id);
     this.#projects.splice(index, 1);
@@ -34,8 +49,12 @@ class ProjectManager {
     const project = this.findProject(projectId);
     const todo = new ToDo(title, description, dueDate, priority);
     project.addToDo(todo);
+  }
 
-    return todo;
+  updateToDoInProject(projectId, taskId, title, description, dueDate, priority) {
+    const project = this.findProject(projectId);
+    const todo = project.getToDo(taskId);
+    todo.update(title, description, dueDate, priority);
   }
 
   get getProjects() {
@@ -50,7 +69,5 @@ class ProjectManager {
     return this.#projects.find((p) => p.id == this.#activeProjectId);
   }
 }
-
-
 
 export default new ProjectManager();
