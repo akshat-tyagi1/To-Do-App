@@ -62,6 +62,12 @@ class ProjectManager {
     todo.update(title, description, dueDate, priority);
   }
 
+  toggleStatusOfTodoInProject (projectId, taskId) {
+    const project = this.findProject(projectId);
+    const todo = project.getToDo(taskId);
+    todo.toggleStatus();
+  }
+
   get getProjects() {
     return [...this.#projects];
   }

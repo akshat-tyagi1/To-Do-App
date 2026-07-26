@@ -187,6 +187,19 @@ export function initApp() {
     }
   });
 
+  // checkbox eventlistner
+
+  document.querySelector(".tasks-body").addEventListener("change", (e) => {
+    if (!e.target.closest(".todo-checkbox")) return;
+
+    const taskId = e.target.closest(".task-card").dataset.id;
+    const projectId = projectManager.getActiveId;
+
+    projectManager.toggleStatusOfTodoInProject(projectId, taskId);
+  });
+
+  // add new task btn event listener;
+
   document.querySelector(".task-btn").addEventListener("click", () => {
     document.querySelector(".form-container").showModal();
   });
