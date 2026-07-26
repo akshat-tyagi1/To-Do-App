@@ -5,6 +5,10 @@ export default class Project {
     this.todos = [];
   }
 
+  updateProject (name) {
+    this.name = name;
+  }
+
   addToDo(toDo) {
     this.todos.push(toDo);
   }

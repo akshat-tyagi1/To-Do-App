@@ -19,47 +19,6 @@ export function initIcons() {
   document.querySelector(".task-btn").appendChild(plusIcon);
 }
 
-// projectConatiner eventlisteners
-
-document.querySelector(".projects-container").addEventListener("click", (e) => {
-  if (e.target.closest(".project-delete-btn")) {
-    const li = e.target.closest(".project-list");
-    const id = li.dataset.id;
-    let activeId = projectManager.getActiveId;
-
-    if (id === activeId) {
-      projectManager.deleteProject(id);
-
-      if (projectManager.getProjects.length === 0) {
-        renderProject(projectManager.getProjects, activeId);
-        renderTasks([]);
-        return;
-      }
-
-      projectManager.activeProject(projectManager.getProjects[0].id);
-      activeId = projectManager.getActiveId;
-
-      renderProject(projectManager.getProjects, activeId);
-      renderTasks(projectManager.getActiveProject.getToDos);
-
-      return;
-    }
-
-    projectManager.deleteProject(id);
-    renderProject(projectManager.getProjects, activeId);
-  } else if (e.target.closest(".project-list")) {
-    const li = e.target.closest(".project-list");
-    const id = li.dataset.id;
-
-    projectManager.activeProject(id);
-
-    const activeId = projectManager.getActiveId;
-
-    renderProject(projectManager.getProjects, activeId);
-    renderTasks(projectManager.getActiveProject.getToDos);
-  }
-});
-
 // button functioning
 
 export function initApp() {
@@ -69,7 +28,59 @@ export function initApp() {
 
   renderTasks(projectManager.getActiveProject.getToDos);
 
-  //project button event isteners
+  // projectConatiner eventlisteners
+
+  let editingProjectId = null;
+
+  document
+    .querySelector(".projects-container")
+    .addEventListener("click", (e) => {
+      if (e.target.closest(".project-delete-btn")) {
+        const li = e.target.closest(".project-list");
+        const id = li.dataset.id;
+        let activeId = projectManager.getActiveId;
+
+        if (id === activeId) {
+          projectManager.deleteProject(id);
+
+          if (projectManager.getProjects.length === 0) {
+            renderProject(projectManager.getProjects, activeId);
+            renderTasks([]);
+            return;
+          }
+
+          projectManager.activeProject(projectManager.getProjects[0].id);
+          activeId = projectManager.getActiveId;
+
+          renderProject(projectManager.getProjects, activeId);
+          renderTasks(projectManager.getActiveProject.getToDos);
+
+          return;
+        }
+
+        projectManager.deleteProject(id);
+        renderProject(projectManager.getProjects, activeId);
+      } else if (e.target.closest(".project-edit-btn")) {
+        const li = e.target.closest(".project-list");
+        const projectId = li.dataset.id;
+        const project = projectManager.findProject(projectId);
+
+        editingProjectId = projectId;
+
+        document.querySelector("#project-title").value = project.name;
+        document.querySelector(".project-dialog").showModal();
+      } else if (e.target.closest(".project-list")) {
+        const li = e.target.closest(".project-list");
+        const id = li.dataset.id;
+
+        projectManager.activeProject(id);
+
+        const activeId = projectManager.getActiveId;
+
+        renderProject(projectManager.getProjects, activeId);
+        renderTasks(projectManager.getActiveProject.getToDos);
+      }
+    });
 
   document.querySelector(".project-btn").addEventListener("click", () => {
     document.querySelector(".project-dialog").showModal();
@@ -77,29 +88,35 @@ export function initApp() {
 
   // project form submit event listener
 
-  const projectForm = document.querySelector(".new-project-form");
+  document
+    .querySelector(".new-project-form")
+    .addEventListener("submit", (e) => {
+      e.preventDefault();
+      const projectData = new FormData(
+        document.querySelector(".new-project-form"),
+      );
 
-  projectForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const projectData = new FormData(projectForm);
-    const project = projectManager.createProject(
-      projectData.get("project-title"),
-    );
+      if (editingProjectId !== null) {
+        projectManager.updateProject(
+          editingProjectId,
+          projectData.get("project-title"),
+        );
 
-    projectManager.activeProject(project.id);
+        editingProjectId = null;
+      } else {
+        const project = projectManager.createProject(
+          projectData.get("project-title"),
+        );
+        projectManager.activeProject(project.id);
+      }
 
-    renderProject(projectManager.getProjects, projectManager.getActiveId);
+      renderProject(projectManager.getProjects, projectManager.getActiveId);
 
-    projectForm.reset();
-    document.querySelector(".project-dialog").close();
-  });
+      document.querySelector(".new-project-form").reset();
+      document.querySelector(".project-dialog").close();
+    });
 
-  // task button eventlisteners
-  document.querySelector(".task-btn").addEventListener("click", () => {
-    document.querySelector(".form-container").showModal();
-  });
-
-  //submit button eventlistner
+  //task submit button eventlistner
 
   let editingTaskId = null;
 
@@ -141,7 +158,7 @@ export function initApp() {
     document.querySelector(".form-container").close();
   });
 
-  // close button eventlisteners
+  //close buttons eventlisteners
 
   document.querySelectorAll(".close-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -150,10 +167,11 @@ export function initApp() {
       if (form) form.reset();
       dialog.close();
       editingTaskId = null;
+      editingProjectId = null;
     });
   });
 
-  // task delete button eventlistener
+  // task card buttons eventlistener
 
   document.querySelector(".tasks-body").addEventListener("click", (e) => {
     if (e.target.closest(".task-edit-btn")) {
@@ -161,15 +179,16 @@ export function initApp() {
       const todo = projectManager.getActiveProject.getToDo(taskId);
       editingTaskId = todo.id;
       openEditDialog(todo);
-      return;
-    }
-
-    if (e.target.closest(".todo-delete-btn")) {
+    } else if (e.target.closest(".todo-delete-btn")) {
       const taskId = e.target.closest(".task-card").dataset.id;
-      const projectID = projectManager.getActiveId;
-      const tasks = projectManager.deleteToDoFromProject(projectID, taskId);
+      const projectId = projectManager.getActiveId;
+      const tasks = projectManager.deleteToDoFromProject(projectId, taskId);
       renderTasks(tasks);
     }
+  });
+
+  document.querySelector(".task-btn").addEventListener("click", () => {
+    document.querySelector(".form-container").showModal();
   });
 
   //sidebar button eventlistner

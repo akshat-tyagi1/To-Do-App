@@ -45,6 +45,11 @@ class ProjectManager {
     return this.#projects.find((p) => p.id === id);
   }
 
+  updateProject(projectId, name) {
+    const project = this.findProject(projectId);
+    project.updateProject(name);
+  }
+
   addToDoToProject(projectId, title, description, dueDate, priority) {
     const project = this.findProject(projectId);
     const todo = new ToDo(title, description, dueDate, priority);

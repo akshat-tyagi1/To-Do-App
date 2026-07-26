@@ -62,6 +62,13 @@ header {
   gap: 0.5rem;
 }
 
+.sidebar,
+.tasks-body {
+  max-height: calc(100vh - 73px);
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .sidebar-btn {
   background: none;
   border: none;
@@ -165,6 +172,35 @@ h1 {
 .project-delete-btn:hover {
   color: var(--color-priority-high);
   background-color: var(--color-bg-sidebar);
+}
+
+.project-edit-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.project-list:hover .project-edit-btn {
+  opacity: 1;
+}
+
+.project-edit-btn:hover {
+  color: var(--color-accent);
+  background-color: var(--color-bg-sidebar);
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
 }
 
 .project-btn {
