@@ -1,13 +1,22 @@
 import Project from "./project.js";
 import ToDo from "./todo.js";
+import { saveState } from "./storage.js";
 
 class ProjectManager {
   #projects = [];
   #activeProjectId = null;
 
+  loadProjects(projects) {
+    this.#projects = projects;
+    if (projects.length > 0) {
+      this.#activeProjectId = projects[0].id;
+    }
+  }
+
   createProject(name) {
     const project = new Project(name);
     this.#projects.push(project);
+    saveState(this.#projects);
     return project;
   }
 
@@ -29,15 +38,17 @@ class ProjectManager {
   deleteProject(id) {
     const index = this.#projects.findIndex((p) => p.id === id);
     this.#projects.splice(index, 1);
+    saveState(this.#projects);
   }
 
   deleteToDoFromProject(projectId, todoId) {
     const project = this.findProject(projectId);
-    return project.deleteTodo(todoId);
+    const result = project.deleteTodo(todoId);
+    saveState(this.#projects);
+    return result;
   }
 
   activeProject(id) {
-    const index = this.#projects.findIndex((p) => p.id === id);
     this.#activeProjectId = id;
   }
 
@@ -48,24 +59,35 @@ class ProjectManager {
   updateProject(projectId, name) {
     const project = this.findProject(projectId);
     project.updateProject(name);
+    saveState(this.#projects);
   }
 
   addToDoToProject(projectId, title, description, dueDate, priority) {
     const project = this.findProject(projectId);
     const todo = new ToDo(title, description, dueDate, priority);
     project.addToDo(todo);
+    saveState(this.#projects);
   }
 
-  updateToDoInProject(projectId, taskId, title, description, dueDate, priority) {
+  updateToDoInProject(
+    projectId,
+    taskId,
+    title,
+    description,
+    dueDate,
+    priority,
+  ) {
     const project = this.findProject(projectId);
     const todo = project.getToDo(taskId);
     todo.update(title, description, dueDate, priority);
+    saveState(this.#projects);
   }
 
-  toggleStatusOfTodoInProject (projectId, taskId) {
+  toggleStatusOfTodoInProject(projectId, taskId) {
     const project = this.findProject(projectId);
     const todo = project.getToDo(taskId);
     todo.toggleStatus();
+    saveState(this.#projects);
   }
 
   get getProjects() {

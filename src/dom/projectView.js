@@ -1,4 +1,4 @@
-import { createElement, Trash2, Pencil, Pen } from "lucide";
+import { createElement, Trash2, Pencil } from "lucide";
 
 export default function renderProject(projects, activeId) {
   const projectsContainer = document.querySelector(".projects-container");

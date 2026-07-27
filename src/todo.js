@@ -18,4 +18,11 @@ export default class ToDo {
   toggleStatus() {
     this.completed = !this.completed;
   }
+
+  static fromJSON(data) {
+    const todo = new ToDo(data.title, data.description, data.dueDate, data.priority);
+    todo.id = data.id;
+    todo.completed = data.completed;
+    return todo;
+  }
 }

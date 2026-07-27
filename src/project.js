@@ -1,3 +1,5 @@
+import ToDo from "./todo.js";
+
 export default class Project {
   constructor(name) {
     this.name = name;
@@ -26,5 +28,12 @@ export default class Project {
 
   get getToDos() {
     return [...this.todos];
+  }
+
+  static fromJSON(data) {
+    const project = new Project(data.name);
+    project.id = data.id;
+    project.todos = data.todos.map((todoData) => ToDo.fromJSON(todoData));
+    return project;
   }
 }

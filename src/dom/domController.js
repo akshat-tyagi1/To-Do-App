@@ -1,4 +1,4 @@
-import { createElement, Menu, Trash2, Plus } from "lucide";
+import { createElement, Menu, Plus } from "lucide";
 import projectManager from "../projectManager.js";
 import renderProject from "./projectView.js";
 import renderTasks from "./todoView.js";
@@ -22,11 +22,13 @@ export function initIcons() {
 // button functioning
 
 export function initApp() {
-  projectManager.initializeDefaults();
-
   renderProject(projectManager.getProjects, projectManager.getActiveId);
 
-  renderTasks(projectManager.getActiveProject.getToDos);
+  if (projectManager.getActiveProject) {
+    renderTasks(projectManager.getActiveProject.getToDos);
+  } else {
+    renderTasks([]);
+  }
 
   // projectConatiner eventlisteners
 
@@ -111,6 +113,7 @@ export function initApp() {
       }
 
       renderProject(projectManager.getProjects, projectManager.getActiveId);
+      renderTasks(projectManager.getActiveProject.getToDos);
 
       document.querySelector(".new-project-form").reset();
       document.querySelector(".project-dialog").close();
