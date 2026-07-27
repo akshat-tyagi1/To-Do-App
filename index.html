@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  <script defer src="bundle.js"></script></head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="header-buttons-container">
+          <button class="sidebar-btn" aria-label="Toggle sidebar"></button>
+        </div>
+        <h1>TaskFlow</h1>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <h2 class="todo">Todo</h2>
+      <ul class="projects-container"></ul>
+      <button class="project-btn">Add New Project</button>
+    </aside>
+
+    <div class="tasks-body"></div>
+    <button class="task-btn" aria-label="Add New Task"></button>
+
+    <dialog class="project-dialog">
+      <form class="new-project-form">
+        <div class="form-header">
+          <p>Add New Project</p>
+          <button type="button" class="close-btn" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <div class="input-group">
+          <label for="project-title">Project Name</label>
+          <input
+            type="text"
+            id="project-title"
+            name="project-title"
+            placeholder="e.g. Finish JavaScript project"
+            required
+          />
+        </div>
+
+        <button class="project-submit" type="submit">Create Project</button>
+      </form>
+    </dialog>
+
+    <dialog class="form-container">
+      <div class="form-header">
+        <p>Add New Task</p>
+        <button type="button" class="close-btn" aria-label="Close">
+          &times;
+        </button>
+      </div>
+
+      <form class="task-form" action="">
+        <div class="input-group">
+          <label for="task-title">Task</label>
+          <input
+            type="text"
+            id="task-title"
+            name="task-title"
+            placeholder="e.g. Finish JavaScript project"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="task-description">Description</label>
+          <textarea
+            id="task-description"
+            name="task-description"
+            rows="4"
+            placeholder="Add some details..."
+          ></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="due-date">Due Date</label>
+          <input type="date" id="due-date" name="due-date" required />
+        </div>
+
+        <div class="input-group">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <button class="task-submit" type="submit">Add Task</button>
+      </form>
+    </dialog>
+  </body>
+</html>
